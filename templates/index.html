@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Scoreboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container py-5">
+        <header class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-bold m-0">NBA <span class="text-warning">Stats</span></h1>
+                <p class="text-muted m-0">Дата: {{ date }}</p>
+            </div>
+        </header>
+
+        <div class="row">
+            {% for game in games %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card p-4">
+                    <div class="text-center mb-4">
+                        <span class="status-badge">{{ game.status }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="text-center" style="width: 45%;">
+                            <div class="team-name">{{ game.home_team }}</div>
+                            <div class="score">{{ game.home_score }}</div>
+                        </div>
+                        <div class="text-muted fw-bold">VS</div>
+                        <div class="text-center" style="width: 45%;">
+                            <div class="team-name">{{ game.visitor_team }}</div>
+                            <div class="score">{{ game.visitor_score }}</div>
+                        </div>
+                    </div>
+                    <a href="/game/{{ game.game_id }}" class="btn btn-outline-light mt-4 rounded-pill btn-sm">Детальная статистика</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

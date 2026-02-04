@@ -1,0 +1,84 @@
+/* Общие стили */
+body {
+    background-color: #0f0f0f;
+    color: #e0e0e0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+}
+
+/* Карточки матчей */
+.game-card {
+    background: linear-gradient(145deg, #1e1e1e, #141414);
+    border: 1px solid #333;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.game-card:hover {
+    border-color: #ff9800;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(245, 124, 0, 0.2);
+}
+
+.team-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.score {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 10px 0;
+}
+
+/* Статусы */
+.status-badge {
+    background: rgba(245, 124, 0, 0.1);
+    color: #ff9800;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid rgba(245, 124, 0, 0.3);
+}
+
+/* Таблицы в деталях */
+.detail-box {
+    background: #181818;
+    border-radius: 20px;
+    border: 1px solid #222;
+}
+
+.table-nba {
+    color: #fff;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+.table-nba thead th {
+    border: none;
+    color: #666;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.table-nba tbody tr {
+    background: #222;
+}
+
+.table-nba td {
+    padding: 15px;
+    border: none;
+}
+
+.table-nba td:first-child { border-radius: 10px 0 0 10px; }
+.table-nba td:last-child { border-radius: 0 10px 10px 0; }
